@@ -1,0 +1,85 @@
+stages:
+- build
+- deploy
+
+variables:
+  DOCKER_TLS_CERTDIR: ""
+  DOCKER_HOST: tcp://docker:2375
+  NAMESPACE: sandbox
+  APP_NAME: teamproject-backend
+  PROJECT: teamproject
+  CHART_VERSION: "0.1.0"
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      variables:
+        PUSH_TAG: main
+    - if: '$CI_COMMIT_BRANCH == "dev"'
+      variables:
+        PUSH_TAG: dev
+
+docker-build-dev:
+  image: nexus.urfu.ru/docker:stable
+  services:
+  - name: docker:20.10.14-dind
+    command: ["--tls=false"]
+  stage: build
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "dev"'
+  tags:
+  - shared-dind
+  before_script:
+  - echo "$APP_NAME"
+  - echo "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}"
+  - echo  $tp_password | docker login $URFU_REGISTRY --username "$tp_login" --password-stdin
+  script:
+  - docker build --pull --cache-from "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG" -t "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}" .
+  - docker push "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}"
+  - docker tag "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}" "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG"
+  - docker push "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG"
+
+dev-deploy-job:
+  stage: deploy
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "dev"'
+  tags:
+    - shell
+  script:
+    - echo "Updating application..."
+    - ssh ${DEPLOYMENT_USER}@${DEPLOYMENT_HOST} "cd $HOME_PROJECT && /usr/bin/bash update-api-new.sh"
+    - echo "app successfully updated."
+
+
+docker-build:
+  image: nexus.urfu.ru/docker:stable
+  services:
+  - name: docker:20.10.14-dind
+    command: ["--tls=false"]
+  stage: build
+  when: manual
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "main"'
+  tags:
+  - shared-dind
+  before_script:
+  - echo "$APP_NAME"
+  - echo "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}"
+  - echo  $tp_password | docker login $URFU_REGISTRY --username "$tp_login" --password-stdin
+  script:
+  - docker build --pull --cache-from "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG" -t "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}" .
+  - docker push "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}"
+  - docker tag "$URFU_REGISTRY/$PROJECT/${APP_NAME}:${CI_PIPELINE_ID}" "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG"
+  - docker push "$URFU_REGISTRY/$PROJECT/${APP_NAME}:$PUSH_TAG"
+
+deploy-job:
+  stage: deploy
+  when: manual
+  rules:
+  - if: '$CI_COMMIT_BRANCH == "main"'
+  tags:
+    - shell
+  script:
+    - echo "Updating application..."
+    - ssh ${DEPLOYMENT_USER}@${DEPLOYMENT_PROD_HOST} "cd $HOME_PROD_PROJECT && /usr/bin/bash update-backend.sh"
+    - echo "app successfully updated."

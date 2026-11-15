@@ -1,0 +1,32 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- Заставляет компилятор показывать детальные предупреждения генераторов кода -->
+    <EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Orleans.Runtime" />
+    <PackageReference Include="Microsoft.Orleans.Sdk" />
+    <PackageReference Include="Microsoft.Orleans.Streaming" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Infrastructure.Orleans.Storage\TeamProject.Infrastructure.Orleans.Storage.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.GitLab.Contract\TeamProject.Integrations.GitLab.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.Users.Contract\TeamProject.Integrations.Users.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Teachers.Contract\TeamProject.Modules.Teachers.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Users.Contract\TeamProject.Modules.Users.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.FileStorage\TeamProject.Platform.FileStorage.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.Settings\TeamProject.Platform.Settings.csproj" />
+    <ProjectReference Include="..\TeamProject.ValueObjects.Converters\TeamProject.ValueObjects.Converters.csproj" />
+  </ItemGroup>
+
+</Project>

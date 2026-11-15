@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Core.Domain\TeamProject.Core.Domain.csproj" />
+    <ProjectReference Include="..\TeamProject.Domain.ValueObjects\TeamProject.Domain.ValueObjects.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Users.Contract\TeamProject.Modules.Users.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.Settings\TeamProject.Platform.Settings.csproj" />
+  </ItemGroup>
+
+</Project>

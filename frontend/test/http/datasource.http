@@ -1,0 +1,8 @@
+# @import ./shared/auth.http
+# @import ./shared/settings.http
+
+###
+# @name getProjects
+# @ref auth
+GET {{baseURL}}/workspaces?status=any&year=2024&semester=1
+Authorization: Bearer {{auth.access_token}}

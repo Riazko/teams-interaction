@@ -1,0 +1,24 @@
+# Secrets / local configuration
+.env
+.env.*
+!.env.example
+**/appsettings.*.local.json
+
+# Build artifacts
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/.vs/
+**/.idea/
+
+# Runtime data and logs
+**/logs/
+**/media/
+**/uploads/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

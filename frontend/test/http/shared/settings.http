@@ -1,0 +1,5 @@
+@keycloakBaseURL = https://keys.urfu.ru
+@keycloakRealm = test
+@keycloakClientId = proedu-frontend-test
+
+@baseURL = http://localhost:8080/api/v2

@@ -1,0 +1,20 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.Orleans.Runtime" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Modules.Protections\TeamProject.Modules.Protections.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.Settings\TeamProject.Platform.Settings.csproj" />
+    <ProjectReference Include="..\TeamProject.ValueObjects.Converters\TeamProject.ValueObjects.Converters.csproj" />
+  </ItemGroup>
+
+</Project>

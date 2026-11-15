@@ -1,0 +1,309 @@
+<template>
+    <Loader :isLoading="loading" :hasFailed="loadingFailed">
+        <PageTitle title="Встречи команды и защита проекта">
+            <button class="btn btn-primary" @click="showCreateEventModal()" v-if="canCreate">
+                <font-awesome-icon icon="plus" />Назначить встречу/защиту
+            </button>
+        </PageTitle>
+
+        <div class="row">
+            <div class="col-xl-12">
+                <Card>
+                    <section class="cv-calendar-wrapper">
+                        <CalendarView
+                            :show-date="showDate"
+                            :startingDayOfWeek="1"
+                            :items="eventsWithClasses"
+                            @click-item="showChangeEventModal"
+                        >
+                            <template #header="{headerProps}">
+                                <CalendarViewHeader :headerProps="headerProps" @input="setShowDate" />
+                            </template>
+                        </CalendarView>
+                    </section>
+                </Card>
+            </div>
+        </div>
+    </Loader>
+</template>
+
+<script>
+import {mapStores} from 'pinia';
+import {CalendarView, CalendarViewHeader} from 'vue-simple-calendar';
+import '../../../../node_modules/vue-simple-calendar/dist/vue-simple-calendar.css';
+
+import {useWorkspaceStore} from '../../../stores/workspace-store';
+import datasource from '../../../services/datasource';
+import navigation from '../../../routing/navigation';
+import Card from '../../shared/card.vue';
+import PageTitle from '../../shared/page-title.vue';
+import Loader from '../../shared/loader.vue';
+
+export default {
+    props: {
+        workspaceId: String,
+    },
+    data: function () {
+        return {
+            loading: true,
+            loadingFailed: false,
+            events: [],
+            showDate: new Date(),
+            canCreate: false,
+        };
+    },
+    computed: {
+        ...mapStores(useWorkspaceStore),
+        instanceId: (vm) => vm.workspaceId,
+        eventsWithClasses() {
+            return this.events.map((event) => {
+                return {
+                    ...event,
+                    // Добавляем CSS класс в зависимости от типа
+                    classes: this.getEventClass(event.id),
+                };
+            });
+        },
+    },
+    created: function () {
+        this.load();
+    },
+    methods: {
+        load: async function () {
+            const vm = this;
+            vm.loading = true;
+            try {
+                const data = await datasource.getEvents(vm.instanceId);
+                vm.canCreate = data?.permissions?.canCreateMeeting || data?.permissions?.canCreateProjectProtection;
+                vm.events = data.meetings.map((event) => {
+                    return {
+                        id: event.id,
+                        startDate: event.beginning,
+                        endDate: event.ending,
+                        title: event.title,
+                    };
+                });
+                vm.loadingFailed = false;
+            } catch {
+                vm.loadingFailed = true;
+            } finally {
+                vm.loading = false;
+            }
+        },
+        getEventClass(type) {
+            const classMap = {
+                protection: ['event-type-protection'],
+            };
+            return classMap[type] || ['event-type-default'];
+        },
+        showChangeEventModal: function (event) {
+            const workspaceRoles = this.workspaceStore.roles;
+            const isProtection = event.id === 'protection';
+
+            if (isProtection && workspaceRoles?.isExpert && !workspaceRoles?.isMainCurator) {
+                this.$router.push({name: 'feedback', params: {workspaceId: this.workspaceId}});
+                return;
+            }
+
+            this.$router.push(navigation.getRouterLinkToCalendarMeetingPage(this.workspaceId, event.id));
+        },
+        showCreateEventModal: function () {
+            if (this.canCreate) {
+                this.$router.push(navigation.getRouterLinkToCreateMeetingPage(this.workspaceId));
+            }
+        },
+        setShowDate: function (d) {
+            this.showDate = d;
+        },
+    },
+    watch: {
+        projectId: function () {
+            this.load();
+        },
+    },
+    components: {
+        CalendarView,
+        CalendarViewHeader,
+        Card,
+        Loader,
+        PageTitle,
+    },
+};
+</script>
+
+<style lang="less">
+@import url("@/styles/rules.less");
+
+.cv-calendar-wrapper {
+    .cv-item {
+        border-radius: 3px;
+
+        &:hover {
+            cursor: pointer;
+            border: 1px solid #26b4ff;
+            border-radius: 3px;
+        }
+    }
+
+    .cv-wrapper {
+        width: calc(100% - 2px);
+    }
+
+    .cv-header {
+        border: none;
+        background: #fff;
+
+        @media @mobile-version {
+            display: block;
+        }
+
+        .periodLabel {
+            justify-content: flex-end;
+            margin-right: 0;
+            padding-right: 0;
+            margin-bottom: 20px;
+            text-transform: capitalize;
+
+            @media @mobile-version {
+                justify-content: center;
+            }
+        }
+    }
+
+    .cv-header-nav {
+        margin-left: 0;
+        margin-bottom: 20px;
+
+        @media @mobile-version {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        button {
+            cursor: pointer;
+            white-space: nowrap;
+            user-select: none;
+            user-select: none;
+            user-select: none;
+            user-select: none;
+            padding: 0.438rem 1.125rem;
+            font-size: 1em;
+            line-height: 1.63;
+            border-radius: 0.25rem;
+            transition: all 0.2s ease-in-out;
+            transition: all 0.2s ease-in-out;
+            border-color: rgb(24 28 33 / 10%);
+            background: transparent;
+            color: #4e5155;
+            margin-right: 5px;
+
+            &:hover {
+                border-color: rgb(24 28 33 / 10%);
+                background: rgb(24 28 33 / 6%);
+                color: #4e5155;
+            }
+
+            &.currentPeriod {
+                text-transform: capitalize;
+
+                @media @mobile-version {
+                    width: calc(100% - 226px);
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                }
+
+                &:hover {
+                    border-color: rgb(24 28 33 / 10%);
+                    background: transparent;
+                    cursor: initial;
+                }
+            }
+
+            &.nextYear {
+                @media @mobile-version {
+                    margin-right: 0 !important;
+                }
+            }
+        }
+    }
+
+    .cv-week {
+        min-height: 8em;
+    }
+
+    .cv-wrapper.future,
+    .cv-wrapper.past {
+        .currentPeriod {
+            border-color: transparent;
+            background: #26b4ff;
+            color: #fff;
+
+            &:hover {
+                border-color: transparent;
+                background: #24abf2;
+                color: #fff;
+                cursor: pointer;
+            }
+        }
+    }
+
+    .cv-weeks .today {
+        background-color: #26b4ff14;
+    }
+
+    .cv-header-day {
+        background-color: #f8f8f8;
+    }
+
+    .cv-day {
+        cursor: pointer;
+
+        &.outsideOfMonth {
+            background-color: #fbfbfb;
+        }
+    }
+
+    .cv-day.dow6 .cv-day-number,
+    .cv-day.dow0 .cv-day-number,
+    .cv-header-day.dow6,
+    .cv-header-day.dow0 {
+        color: #ce4f4b;
+    }
+
+    .cv-event {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 0.9em !important;
+        border: none;
+        background: #02bc7714;
+        color: #4e5155;
+        cursor: pointer;
+        transition: all 0.2s ease-in-out;
+        transition: all 0.2s ease-in-out;
+
+        &:hover {
+            background: #02b371;
+            color: #fff;
+        }
+    }
+}
+
+.event-type-protection {
+    background-color: #00a36633 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    border: 1px solid #00a36633;
+    margin: 2px;
+}
+
+.event-type-default {
+    background-color: #d8d8d8 !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #d8d8d8;
+    margin: 2px;
+}
+</style>

@@ -1,0 +1,215 @@
+@import "./fonts.less";
+@import "./rules.less"; /* правила для медиазапросов */
+@import "../../node_modules/bootstrap/dist/css/bootstrap.min.css"; /* Bootstrap 5 */
+@import "../../node_modules/vue-final-modal/dist/style.css";       /* Модальные окна - vue-final-modal */
+@import "../../node_modules/vue-toastification/dist/index.css";    /* Всплывающие уведомления - vue-toastification */
+@import "./bs-custom.less";
+@import "./inputs.css"; /* чекбоксы, радиокнопки */
+
+* {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
+    -webkit-tap-highlight-color: rgb(0 0 0 / 0%);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    font-family: Roboto, sans-serif;
+    font-weight: 400;
+    width: 100%;
+    height: 100vh;
+    font-size: 0.94em;
+    line-height: 1.47;
+    color: #4e5155;
+    background: #f8f8f8;
+    text-align: left;
+}
+
+.file-link {
+    display: inline-block;
+    cursor: pointer;
+
+    @media @mobile-version-phone {
+        margin-bottom: 15px;
+    }
+
+    * {
+        vertical-align: middle;
+    }
+}
+
+.file-icon {
+    font-size: 27px;
+    margin-right: 4px;
+}
+
+.stop-scroll {
+    position: fixed;
+}
+
+.main-menu-link {
+    padding-left: 32px;
+    padding-right: 32px;
+    display: grid !important;
+    grid-template-columns: 15px auto !important;
+    gap: 20px;
+    align-items: center !important;
+
+    @media @mobile-version {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+}
+
+input[readonly] {
+    cursor: not-allowed;
+}
+
+// какие-то анимации
+.fade-enter-active {
+    transition: opacity 0.2s;
+    transition-delay: 0.2s;
+}
+
+.fade-leave-active {
+    transition: opacity 0.2s;
+}
+
+.fade-enter,
+.fade-leave-to {
+    opacity: 0;
+}
+
+// значки файлов
+.fa-file-word path {
+    color: #26b4ff;
+}
+
+.fa-file-excel path {
+    color: #02bc77;
+}
+
+.fa-file-pdf path {
+    color: #d9534f;
+}
+
+.fa-file-image path {
+    color: #28c3d7;
+}
+
+.fa-file {
+    color: #feb744;
+}
+
+/* Отступ между значком font-awesome и текстом внутри кнопок */
+button > svg {
+    margin: 0 8px 0 0;
+}
+
+/* Очень маленькие кнопки */
+.btn-xs {
+    padding: 0 0.5rem;
+    font-size: 85%;
+    line-height: 1.5;
+    border-radius: 0.25rem;
+    height: 20px;
+}
+
+/* Подсветка полей с ошибками */
+input.has-error,
+textarea.has-error {
+    border-color: #d9534f;
+}
+
+/* Плейсхолдеры текстовых полей */
+::-webkit-input-placeholder { /* Chrome/Opera/Safari */
+    color: rgb(163 164 166 / 80%);
+}
+
+::-moz-placeholder { /* Firefox 19+ */
+    color: rgb(163 164 166 / 80%);
+}
+
+:-moz-placeholder { /* Firefox 18- */
+    color: rgb(163 164 166 / 80%);
+}
+
+:-ms-input-placeholder { /* IE 10+ */
+    color: rgb(163 164 166 / 80%);
+}
+
+/* Скролл в виджетах страницы "О проекте" */
+.card-body {
+    overflow: hidden;
+}
+
+/* Всплывающие сообщения */
+.Vue-Toastification__toast {
+    padding: 12px;
+    border-radius: 6px;
+    font-family: Roboto, sans-serif;
+    min-height: 38px;
+}
+
+.Vue-Toastification__toast--success {
+    background-color: #51a351;
+    color: #fff;
+}
+
+.Vue-Toastification__toast--error {
+    background-color: #bd362f;
+    color: #fff;
+}
+
+.Vue-Toastification__toast--info {
+    background-color: #2f96b4;
+    color: #fff;
+}
+
+.Vue-Toastification__toast--warning {
+    background-color: #f89406;
+    color: #fff;
+}
+
+/* Таблицы (TODO: перейти на кастомизированные стили таблиц от Bootstrap) */
+table {
+    border-collapse: collapse;
+    width: 100%;
+    background-color: transparent;
+}
+
+table th {
+    color: #4e5155;
+    background-color: rgb(24 28 33 / 2%);
+    border-color: #f1f1f2;
+    font-family: Roboto, sans-serif;
+    font-weight: 700;
+}
+
+table th,
+table td {
+    padding: 0.625rem;
+    border-top: 1px solid #f1f1f2;
+    vertical-align: middle;
+}
+
+table th:first-child,
+table td:first-child {
+    padding-left: 1.5em;
+}
+
+table th:last-child,
+table td:last-child {
+    padding-right: 1.5em;
+}
+
+table select.custom-select {
+    width: auto;
+}

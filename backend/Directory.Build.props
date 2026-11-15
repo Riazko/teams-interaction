@@ -1,0 +1,5 @@
+﻿<Project>
+	<PropertyGroup>
+		<RootDir>$(MSBuildThisFileDirectory)</RootDir>
+	</PropertyGroup>
+</Project>

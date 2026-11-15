@@ -1,0 +1,21 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Core.Domain\TeamProject.Core.Domain.csproj" />
+    <ProjectReference Include="..\TeamProject.Infrastructure.Auth\TeamProject.Infrastructure.Auth.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.ServiceBus.Contract\TeamProject.Integrations.ServiceBus.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.LowLevel\TeamProject.Modules.LowLevel.csproj" />
+    <ProjectReference Include="..\TeamProject.Module\TeamProject.Module.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.Settings\TeamProject.Platform.Settings.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Contract\TeamProject.Projects.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Showcase.Contract\TeamProject.Showcase.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.ValueObjects.Converters\TeamProject.ValueObjects.Converters.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+</Project>

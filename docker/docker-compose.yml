@@ -1,0 +1,140 @@
+name: teamproject
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: teamproject-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-teamproject}
+      POSTGRES_USER: ${DB_USERNAME:-tpuser}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+    ports:
+      - "${DB_PUBLISH_PORT:-5445}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-tpuser} -d ${DB_NAME:-teamproject}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: teamproject-rabbitmq
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-tp}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
+      RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VIRTUAL_HOST:-teamproject}
+    ports:
+      - "${RABBITMQ_PUBLISH_PORT:-5672}:5672"
+      - "${RABBITMQ_UI_PUBLISH_PORT:-15672}:15672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.3
+    container_name: teamproject-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "true"
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports:
+      - "${ELASTIC_PUBLISH_PORT:-9200}:9200"
+    volumes:
+      - elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS -u elastic:$${ELASTIC_PASSWORD} http://localhost:9200/_cluster/health >/dev/null"]
+      interval: 15s
+      timeout: 10s
+      retries: 30
+
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: teamproject-backend
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:-teamproject}
+      DB_USERNAME: ${DB_USERNAME:-tpuser}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      SQL_LOG_ENABLED: ${SQL_LOG_ENABLED:-false}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_VIRTUAL_HOST: ${RABBITMQ_VIRTUAL_HOST:-teamproject}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-tp}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
+      ELASTIC_HOST: http://elasticsearch:9200
+      ELASTIC_USERNAME: elastic
+      ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}
+      JWT_ISSUER: ${JWT_ISSUER:?Set JWT_ISSUER in .env}
+      STORAGE_PATH: /app/media
+      LOG_PATH: /app/logs
+      BASE_URL: ${BASE_URL:-http://localhost:8081}
+      # Интеграции ниже необязательны для базового локального запуска.
+      LK_NOTIFICATIONS_URL: ${LK_NOTIFICATIONS_URL:-}
+      LK_NOTIFICATIONS_USERNAME: ${LK_NOTIFICATIONS_USERNAME:-}
+      LK_NOTIFICATIONS_PASSWORD: ${LK_NOTIFICATIONS_PASSWORD:-}
+      LK_NOTIFICATIONS_SENDER_ID: ${LK_NOTIFICATIONS_SENDER_ID:-}
+      STUDENT_SCHEDULE_HOST: ${STUDENT_SCHEDULE_HOST:-}
+      STUDENT_SCHEDULE_USERNAME: ${STUDENT_SCHEDULE_USERNAME:-}
+      STUDENT_SCHEDULE_PASSWORD: ${STUDENT_SCHEDULE_PASSWORD:-}
+      TEACHER_SCHEDULE_HOST: ${TEACHER_SCHEDULE_HOST:-}
+      TEACHER_SCHEDULE_USERNAME: ${TEACHER_SCHEDULE_USERNAME:-}
+      TEACHER_SCHEDULE_PASSWORD: ${TEACHER_SCHEDULE_PASSWORD:-}
+      GITLAB_URL: ${GITLAB_URL:-}
+      GITLAB_TOKEN: ${GITLAB_TOKEN:-}
+      # В текущем исходном коде эти ключи загружаются через LoadStringConfiguration,
+      # поэтому должны присутствовать даже если интеграция не настроена.
+      LK_CONNECT_URL: ${LK_CONNECT_URL:-}
+      LK_CONNECT_AUTH_KEY: ${LK_CONNECT_AUTH_KEY:-}
+      LK_CONNECT_INCOMING_CHANNELS: ${LK_CONNECT_INCOMING_CHANNELS:-}
+      LK_CONNECT_OUTGOING_CHANNEL_LKP: ${LK_CONNECT_OUTGOING_CHANNEL_LKP:-}
+      LK_CONNECT_OUTGOING_CHANNEL_CERT: ${LK_CONNECT_OUTGOING_CHANNEL_CERT:-}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    volumes:
+      - backend_media:/app/media
+      - backend_logs:/app/logs
+    depends_on:
+      postgres:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      elasticsearch:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+      args:
+        KEYCKLOAK_URL: ${KEYCKLOAK_URL:?Set KEYCKLOAK_URL in .env}
+        KEYCKLOAK_REALM: ${KEYCKLOAK_REALM:?Set KEYCKLOAK_REALM in .env}
+        KEYCKLOAK_CLIENT_ID: ${KEYCKLOAK_CLIENT_ID:?Set KEYCKLOAK_CLIENT_ID in .env}
+        LKP_URL: ${LKP_URL:?Set LKP_URL in .env}
+        TELEGRAM_BOT_NAME: ${TELEGRAM_BOT_NAME:-}
+        CERTIFICATE_HOST: ${CERTIFICATE_HOST:-}
+    container_name: teamproject-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT:-8081}:80"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
+  elasticsearch_data:
+  backend_media:
+  backend_logs:

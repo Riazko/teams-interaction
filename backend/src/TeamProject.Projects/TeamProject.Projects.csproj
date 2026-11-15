@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Domain.Events\TeamProject.Domain.Events.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Companies.Contract\TeamProject.Modules.Companies.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Module\TeamProject.Module.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Contract\TeamProject.Projects.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Domain\TeamProject.Projects.Domain.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Infrastructure\TeamProject.Projects.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <!--EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles-->
+    <!--CompilerGeneratedFilesOutputPath>Generated</CompilerGeneratedFilesOutputPath-->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JsonRequestBody\JsonRequestBody.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="true" />
+    <ProjectReference Include="..\TeamProject.Core.Domain\TeamProject.Core.Domain.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.ServiceBus.Contract\TeamProject.Integrations.ServiceBus.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.Users.Contract\TeamProject.Integrations.Users.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Companies.Contract\TeamProject.Modules.Companies.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Periods.Contract\TeamProject.Modules.Periods.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Teachers.Contract\TeamProject.Modules.Teachers.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Users.Contract\TeamProject.Modules.Users.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Platform.FeatureFlags\TeamProject.Platform.FeatureFlags.csproj" />
+    <ProjectReference Include="..\TeamProject.Shared.DTO\TeamProject.Shared.DTO.csproj" />
+    <ProjectReference Include="..\TeamProject.Integrations.LKP.Contract\TeamProject.Integrations.LKP.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.LowLevel\TeamProject.Modules.LowLevel.csproj" />
+    <ProjectReference Include="..\TeamProject.Module\TeamProject.Module.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Contract\TeamProject.Projects.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

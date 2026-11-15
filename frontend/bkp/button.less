@@ -1,0 +1,108 @@
+.btn:not(:disabled):not(.disabled) {
+  cursor: pointer;
+}
+.btn {
+//   display: inline-block;
+//   text-align: center;
+//   vertical-align: middle !important;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  white-space: nowrap;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  border: 1px solid transparent;
+  padding: .438rem 1.125rem;
+  font-size: 1em;
+  line-height: 1.63;
+  border-radius: .25rem;
+  -webkit-transition: all 0.2s ease-in-out;
+  transition: all 0.2s ease-in-out;
+}
+button:disabled, button.disabled {
+  opacity: .3;
+  cursor: not-allowed;
+}
+.btn svg {
+  margin-right: .5em;
+}
+.btn.btn-xs svg {
+  width: 8px;
+}
+button, html [type="button"], [type="reset"], [type="submit"] {
+  -webkit-appearance: button;
+}
+// .btn-default {
+//   border-color: rgba(24,28,33,0.1)!important;
+//   background: transparent;
+//   color: #4E5155;
+// }
+// .btn-default:hover {
+//   border-color: rgba(24,28,33,0.1);
+//   background: rgba(24,28,33,0.06);
+//   color: #4E5155;
+// }
+.btn-primary {
+  border-color: transparent;
+  background: #26B4FF;
+  color: #fff;
+}
+.btn-primary:hover, .btn-xs.btn-primary:hover {
+  border-color: transparent;
+  background: #24abf2;
+  color: #fff;
+}
+.btn-danger {
+  border-color: transparent;
+  background: #d9534f;
+  color: #fff;
+}
+.btn-danger:hover, .btn-xs.btn-danger:hover {
+  border-color: transparent;
+  background: #ce4f4b;
+  color: #fff;
+}
+.btn-success {
+  border-color: transparent;
+  background: #02BC77;
+  color: #fff;
+}
+.btn-success:hover, .btn-xs.btn-success:hover  {
+  border-color: transparent;
+  background: #02b371;
+  color: #fff;
+}
+.btn-xs.btn-secondary:hover, button.btn-xs.answerActive:hover {
+  border-color: #8897AA;
+  background: #8897AA;
+  color: #fff;
+}
+.btn.btn-xs {
+  padding: 0 .5rem;
+  font-size: 85%;
+  line-height: 1.5;
+  border-radius: .25rem;
+  height: 20px;
+}
+.btn-xs.btn-primary {
+  border-color: #26B4FF;
+  background: #fff;
+  color: #26B4FF;
+}
+.btn-xs.btn-secondary, button.btn-xs.answerActive {
+  border-color: #8897AA;
+  background: #fff;
+  color: #8897AA;
+}
+.btn-xs.btn-danger {
+  border-color: #d9534f;
+  background: #fff;
+  color: #d9534f;
+}
+.btn-xs.btn-success {
+  border-color: #02BC77;
+  background: #fff;
+  color: #02BC77;
+}

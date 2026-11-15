@@ -1,0 +1,9 @@
+const STUDENT_ROLE_DEFAULT = 'Член команды';
+const STUDENT_ROLE_TEAM_LEADER = 'Руководитель';
+const STUDENT_ROLE_ADMINISTRATOR = 'Администратор';
+
+export {
+    STUDENT_ROLE_DEFAULT,
+    STUDENT_ROLE_TEAM_LEADER,
+    STUDENT_ROLE_ADMINISTRATOR,
+};

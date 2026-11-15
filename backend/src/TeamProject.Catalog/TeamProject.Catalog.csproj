@@ -1,0 +1,27 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Orleans.Runtime" />
+    <PackageReference Include="Microsoft.Orleans.Sdk" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\JsonHttpClient\JsonHttpClient.csproj" />
+    <ProjectReference Include="..\JsonWriterExtensions\JsonWriterExtensions.csproj" />
+    <ProjectReference Include="..\TeamProject.Catalog.Contract\TeamProject.Catalog.Contract.csproj" />
+    <ProjectReference Include="..\TeamProject.Collections.Querying\TeamProject.Collections.Querying.csproj" />
+    <ProjectReference Include="..\TeamProject.Core.Domain\TeamProject.Core.Domain.csproj" />
+    <ProjectReference Include="..\TeamProject.Domain.Events\TeamProject.Domain.Events.csproj" />
+    <ProjectReference Include="..\TeamProject.Infrastructure.ElasticSearch\TeamProject.Infrastructure.ElasticSearch.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.LowLevel\TeamProject.Modules.LowLevel.csproj" />
+    <ProjectReference Include="..\TeamProject.Module\TeamProject.Module.csproj" />
+    <ProjectReference Include="..\TeamProject.Projects.Contract\TeamProject.Projects.Contract.csproj" />
+  </ItemGroup>
+
+</Project>

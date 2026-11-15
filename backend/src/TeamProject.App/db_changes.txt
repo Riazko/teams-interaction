@@ -1,0 +1,42 @@
+﻿2026-09-09
+
+PUT workspace/_mapping
+{
+  "properties": {
+    "mainCurator": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        },
+        "avatarUrl": {
+          "type": "text"
+        },
+        "fullname": {
+          "type": "text",
+          "fields": {
+            "keyword": {
+              "type": "keyword",
+              "ignore_above": 256
+            }
+          }
+        },
+        "isExternal": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
+
+PUT workspace/_mapping
+{
+  "properties": {
+    "mainProgramHead": {
+      "properties": {
+        "id": {
+          "type": "keyword"
+        }
+      }
+    }
+  }
+}

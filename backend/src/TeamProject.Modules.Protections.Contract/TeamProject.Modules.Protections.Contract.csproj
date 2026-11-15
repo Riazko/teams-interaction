@@ -1,0 +1,18 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Orleans.Core.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TeamProject.Domain.ValueObjects\TeamProject.Domain.ValueObjects.csproj" />
+    <ProjectReference Include="..\TeamProject.Modules.Users.Contract\TeamProject.Modules.Users.Contract.csproj" />
+  </ItemGroup>
+
+</Project>
