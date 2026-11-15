@@ -58,7 +58,7 @@ services:
   backend:
     build:
       context: ../backend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.local
     container_name: teamproject-backend
     restart: unless-stopped
     environment:
@@ -118,7 +118,7 @@ services:
   frontend:
     build:
       context: ../frontend
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile.local
       args:
         KEYCKLOAK_URL: ${KEYCKLOAK_URL:?Set KEYCKLOAK_URL in .env}
         KEYCKLOAK_REALM: ${KEYCKLOAK_REALM:?Set KEYCKLOAK_REALM in .env}
