@@ -2,7 +2,7 @@ name: teamproject
 
 services:
   postgres:
-    image: postgres:16-alpine
+    image: postgres:17-alpine
     container_name: teamproject-postgres
     restart: unless-stopped
     environment:
@@ -10,9 +10,9 @@ services:
       POSTGRES_USER: ${DB_USERNAME:-tpuser}
       POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
     ports:
-      - "${DB_PUBLISH_PORT:-5445}:5432"
+      - "127.0.0.1:${DB_PUBLISH_PORT:-5445}:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres17_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-tpuser} -d ${DB_NAME:-teamproject}"]
       interval: 10s
@@ -28,8 +28,8 @@ services:
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD in .env}
       RABBITMQ_DEFAULT_VHOST: ${RABBITMQ_VIRTUAL_HOST:-teamproject}
     ports:
-      - "${RABBITMQ_PUBLISH_PORT:-5672}:5672"
-      - "${RABBITMQ_UI_PUBLISH_PORT:-15672}:15672"
+      - "127.0.0.1:${RABBITMQ_PUBLISH_PORT:-5672}:5672"
+      - "127.0.0.1:${RABBITMQ_UI_PUBLISH_PORT:-15672}:15672"
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
       interval: 10s
@@ -46,7 +46,7 @@ services:
       ELASTIC_PASSWORD: ${ELASTIC_PASSWORD:?Set ELASTIC_PASSWORD in .env}
       ES_JAVA_OPTS: "-Xms512m -Xmx512m"
     ports:
-      - "${ELASTIC_PUBLISH_PORT:-9200}:9200"
+      - "127.0.0.1:${ELASTIC_PUBLISH_PORT:-9200}:9200"
     volumes:
       - elasticsearch_data:/usr/share/elasticsearch/data
     healthcheck:
@@ -82,11 +82,13 @@ services:
       STORAGE_PATH: /app/media
       LOG_PATH: /app/logs
       BASE_URL: ${BASE_URL:-http://localhost:8081}
-      # Интеграции ниже необязательны для базового локального запуска.
+      # Значения внешних интеграций берутся из локального .env.
       LK_NOTIFICATIONS_URL: ${LK_NOTIFICATIONS_URL:-}
       LK_NOTIFICATIONS_USERNAME: ${LK_NOTIFICATIONS_USERNAME:-}
       LK_NOTIFICATIONS_PASSWORD: ${LK_NOTIFICATIONS_PASSWORD:-}
       LK_NOTIFICATIONS_SENDER_ID: ${LK_NOTIFICATIONS_SENDER_ID:-}
+      TASK_ASSIGNMENT_EMAIL_ENABLED: ${TASK_ASSIGNMENT_EMAIL_ENABLED:-false}
+      PROJECT_EMAIL_NOTIFICATIONS_ENABLED: ${PROJECT_EMAIL_NOTIFICATIONS_ENABLED:-false}
       STUDENT_SCHEDULE_HOST: ${STUDENT_SCHEDULE_HOST:-}
       STUDENT_SCHEDULE_USERNAME: ${STUDENT_SCHEDULE_USERNAME:-}
       STUDENT_SCHEDULE_PASSWORD: ${STUDENT_SCHEDULE_PASSWORD:-}
@@ -102,8 +104,26 @@ services:
       LK_CONNECT_INCOMING_CHANNELS: ${LK_CONNECT_INCOMING_CHANNELS:-}
       LK_CONNECT_OUTGOING_CHANNEL_LKP: ${LK_CONNECT_OUTGOING_CHANNEL_LKP:-}
       LK_CONNECT_OUTGOING_CHANNEL_CERT: ${LK_CONNECT_OUTGOING_CHANNEL_CERT:-}
+      RUNP_BASE_URL: ${RUNP_BASE_URL:-}
+      RUNP_USERNAME: ${RUNP_USERNAME:-}
+      RUNP_PASSWORD: ${RUNP_PASSWORD:-}
+      SCHEDULE_RMQ_HOST: ${SCHEDULE_RMQ_HOST:-}
+      SCHEDULE_RMQ_PORT: ${SCHEDULE_RMQ_PORT:-}
+      SCHEDULE_RMQ_VHOST: ${SCHEDULE_RMQ_VHOST:-}
+      SCHEDULE_RMQ_USERNAME: ${SCHEDULE_RMQ_USERNAME:-}
+      SCHEDULE_RMQ_PASSWORD: ${SCHEDULE_RMQ_PASSWORD:-}
+      SCHEDULE_RMQ_EXCHANGE_NAME: ${SCHEDULE_RMQ_EXCHANGE_NAME:-}
+      SCHEDULE_RMQ_ROUTING_KEY: ${SCHEDULE_RMQ_ROUTING_KEY:-}
+      UPOP_HOST: ${UPOP_HOST:-}
+      LKP_HOST: ${LKP_HOST:-}
+      LKP_USERNAME: ${LKP_USERNAME:-}
+      LKP_PASSWORD: ${LKP_PASSWORD:-}
+      LK_USER_URL: ${LK_USER_URL:-}
+      LK_USER_USERNAME: ${LK_USER_USERNAME:-}
+      LK_USER_PASSWORD: ${LK_USER_PASSWORD:-}
+      USERS_HOST: ${USERS_HOST:-}
     ports:
-      - "${BACKEND_PORT:-8080}:8080"
+      - "127.0.0.1:${BACKEND_PORT:-8080}:8080"
     volumes:
       - backend_media:/app/media
       - backend_logs:/app/logs
@@ -129,12 +149,12 @@ services:
     container_name: teamproject-frontend
     restart: unless-stopped
     ports:
-      - "${FRONTEND_PORT:-8081}:80"
+      - "127.0.0.1:${FRONTEND_PORT:-8081}:80"
     depends_on:
       - backend
 
 volumes:
-  postgres_data:
+  postgres17_data:
   elasticsearch_data:
   backend_media:
   backend_logs:

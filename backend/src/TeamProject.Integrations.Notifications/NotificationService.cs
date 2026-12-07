@@ -15,20 +15,18 @@ namespace TeamProject.Integrations.Notifications
         {
             var requestBody = BuildRequestBody(userAccountName, message, channels);
 
-            var httpClient = httpClientFactory.CreateClient();
+            using var httpClient = httpClientFactory.CreateClient(nameof(NotificationService));
 
-            var httpRequest = new HttpRequestMessage(HttpMethod.Post, $"{serviceUrl}/external/message/");
+            using var httpRequest = new HttpRequestMessage(HttpMethod.Post, $"{serviceUrl.TrimEnd('/')}/external/message/");
 
             httpRequest.Headers.Add("Authorization", $"Basic {serviceAuth}");
             httpRequest.Content = new StringContent(requestBody, Encoding.UTF8, "application/json");
 
-            var httpResponse = await httpClient.SendAsync(httpRequest, cancellationToken);
+            using var httpResponse = await httpClient.SendAsync(httpRequest, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
 
             if (!httpResponse.IsSuccessStatusCode)
             {
-                var responseStr = await httpResponse.Content.ReadAsStringAsync(cancellationToken);
-
-                throw new NotificationServiceException($"lk-notifications-api returned HTTP {httpResponse.StatusCode} status code [response data: {responseStr}]");
+                throw new HttpRequestException("Notification API rejected the request", null, httpResponse.StatusCode);
             }
         }
 
