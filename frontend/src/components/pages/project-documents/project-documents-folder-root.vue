@@ -1,6 +1,6 @@
 <template>
     <div>
-        <PageTitle title="Документы" :pinControls="true">
+        <PageTitle class="document-page-title" title="Документы" :pinControls="true">
             <!-- <button class="btn btn-primary" :disabled="!canCreate" @click="copyDocuments()">
                 <font-awesome-icon icon="copy" /> Скопировать файлы
             </button> -->
@@ -206,6 +206,10 @@ export default {
 
     .document-icon {
         font-size: 40px;
+
+        @media (max-width: 580px) {
+            font-size: 24px;
+        }
         display: inline-block;
         vertical-align: middle;
 
@@ -232,5 +236,11 @@ export default {
         position: absolute;
         left: 11px;
         top: 16px;
+
+        @media (max-width: 580px) {
+            width: 12px;
+            left: 6px;
+            top: 10px;
+        }
     }
 </style>

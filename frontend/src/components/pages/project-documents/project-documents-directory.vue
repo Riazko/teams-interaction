@@ -1,12 +1,12 @@
 <template>
     <router-link :to="routerLinkToFolderContentPage">
         <Card class="mb-2 card-directory">
-            <div class="d-flex justify-content-between align-items-center">
+            <div class="document-row d-flex justify-content-between align-items-center">
                 <div class="document-header">
                     <font-awesome-icon icon="folder" class="document-icon document-icon-folder me-3" />
                     <span class="document-title">{{ directory.title }}</span>
                 </div>
-                <div class="d-flex justify-content-between gap-2">
+                <div class="document-actions d-flex justify-content-between gap-2">
                     <button v-if="directory?.canChange" class="btn btn-outline-secondary btn-xs" @click.stop.prevent="openChangeModal()">Переименовать</button>
                     <button v-if="directory?.canDelete" class="btn btn-outline-danger btn-xs" @click.stop.prevent="openDeleteModal()">Удалить</button>
                 </div>
@@ -57,6 +57,10 @@ export default {
     .document-icon {
         // margin-right: 16px;
         font-size: 40px;
+
+        @media (max-width: 580px) {
+            font-size: 24px;
+        }
         display: inline-block;
         vertical-align: middle;
     }
@@ -69,5 +73,20 @@ export default {
         color: #545155;
         display: inline-block;
         vertical-align: middle;
+    }
+
+    @media (max-width: 580px) {
+        .document-row {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .document-actions {
+            flex-wrap: wrap;
+        }
+
+        .document-header {
+            overflow-wrap: anywhere;
+        }
     }
 </style>

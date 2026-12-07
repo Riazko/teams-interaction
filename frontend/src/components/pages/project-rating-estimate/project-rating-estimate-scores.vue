@@ -1,13 +1,12 @@
 <template>
     <div class="card">
-        <Scrollable :horizontal="true">
+        <div class="score-table">
             <table>
                 <thead>
                     <tr>
                         <th>Имя</th>
-                        <th>Роль в команде</th>
                         <th>Ваша оценка</th>
-                        <th></th>
+                        <th>Комментарий</th>
                     </tr>
                 </thead>
                 <tbody v-if="curator">
@@ -15,42 +14,40 @@
                         <td>
                             <div class="d-flex justify-content-start align-items-center gap-2">
                                 <UserAvatar :user="curator.person" />
-                                <span class="text-nowrap">{{ curator.person.fullname }}</span>
+                                <span :title="curator.person.fullname">{{ shortName(curator.person.fullname) }}</span>
                             </div>
                         </td>
-                        <td class="fw-bold">Куратор</td>
                         <td>
-                            <GradeInput v-model="curator.score" @input="setScoreToCurator($event)" v-if="editable" />
+                            <GradeInput aria-label="Ваша оценка" v-model="curator.score" @input="setScoreToCurator($event)" v-if="editable" />
                             <span v-else>{{ curator.score }}</span>
                         </td>
                         <td>
-                            <input type="text" placeholder="Напишите комментарий" :readonly="!editable || (curator.score === null)" :value="curator.comment" @change="setCommentToCurator($event.target.value)" />
+                            <input type="text" aria-label="Комментарий" placeholder="Напишите комментарий" :readonly="!editable || (curator.score === null)" :value="curator.comment" @change="setCommentToCurator($event.target.value)" />
                         </td>
                     </tr>
                 </tbody>
                 <tbody v-for="tgroup in value.thematicGroups" :key="tgroup.id">
                     <tr v-if="1 < value.thematicGroups.length">
-                        <th colspan="4" class="text-center">{{ tgroup.programTitle }}</th>
+                        <th colspan="3" class="text-center">{{ tgroup.programTitle }}</th>
                     </tr>
                     <tr v-for="student in tgroup.students" :key="student.studentId">
                         <td>
                             <div class="d-flex justify-content-start align-items-center gap-2">
                                 <UserAvatar :user="student.person" />
-                                <span class="text-nowrap">{{ student.person.fullname }}</span>
+                                <span :title="student.person.fullname">{{ shortName(student.person.fullname) }}</span>
                             </div>
                         </td>
-                        <td>{{ student.role || 'Не указана' }}</td>
                         <td>
-                            <GradeInput v-model="student.score" @input="setScoreToStudent(student, $event)" v-if="editable" />
+                            <GradeInput aria-label="Ваша оценка" v-model="student.score" @input="setScoreToStudent(student, $event)" v-if="editable" />
                             <span v-else>{{ student.score }}</span>
                         </td>
                         <td>
-                            <input type="text" placeholder="Напишите комментарий (мах длина 255 символов)" :readonly="!editable || (student.score === null)" :value="student.comment" @change="setCommentToStudent(student, $event.target.value)" />
+                            <input type="text" aria-label="Комментарий" placeholder="Напишите комментарий (мах длина 255 символов)" :readonly="!editable || (student.score === null)" :value="student.comment" @change="setCommentToStudent(student, $event.target.value)" />
                         </td>
                     </tr>
                 </tbody>
             </table>
-        </Scrollable>
+        </div>
     </div>
 </template>
 
@@ -58,7 +55,6 @@
 import datasource from '../../../services/datasource';
 import toaster from '../../../services/toaster';
 import GradeInput from '../../shared/grade_input.vue';
-import Scrollable from '../../shared/scrollable.vue';
 import UserAvatar from '../../shared/user-avatar.vue';
 
 const showErrorMessage = function (responseData) {
@@ -100,6 +96,11 @@ export default {
         },
     },
     methods: {
+        shortName(fullname) {
+            const [surname, ...names] = (fullname ?? '').trim().split(/\s+/);
+            const initials = names.map(name => name[0] + '.').join(' ');
+            return [surname, initials].filter(Boolean).join(' ');
+        },
         getFieldClasses: function (score) {
             return {
                 'is-invalid': this.hasScores && (score === null),
@@ -152,28 +153,52 @@ export default {
     },
     components: {
         GradeInput,
-        Scrollable,
         UserAvatar,
     },
 }
 </script>
 
 <style lang="less" scoped>
-    table {
+    @import url("@/styles/rules.less");
+
+    .score-table table {
+        table-layout: fixed;
+    }
+
+    th {
+        border-top: 0;
+    }
+
+    thead th:first-child {
+        width: 35%;
+    }
+
+    thead th:nth-child(2) {
+        width: 8rem;
+    }
+
+    td,
+    th {
+        overflow-wrap: anywhere;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    @media @mobile-version-phone {
+        thead th:first-child {
+            width: 41%;
+        }
+
+        thead th:nth-child(2) {
+            width: 23%;
+        }
+
+        td,
         th {
-            border-top: none;
-
-            &:first-child {
-                width: 22% !important;
-            }
-
-            &:nth-child(2) {
-                min-width: 10% !important;
-            }
-
-            &:nth-child(3) {
-                min-width: 12% !important;
-            }
+            padding: 8px 5px;
         }
     }
 </style>

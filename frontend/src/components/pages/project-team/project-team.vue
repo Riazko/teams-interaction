@@ -5,7 +5,7 @@
         </PageTitle>
 
         <Loader :isLoading="loading" :hasFailed="loadingFailed">
-            <div class="card mb-3">
+            <div class="card team-table mb-3">
                 <Scrollable :horizontal="true">
                     <table>
                         <colgroup>
@@ -34,10 +34,10 @@
                                         <span class="text-nowrap">{{ customer.fullname }}</span>
                                     </div>
                                 </td>
-                                <td>Заказчик</td>
-                                <td>{{ customer.organization }}</td>
-                                <td><a :href="'mailto:' + customer.contacts.email" v-if="customer.contacts.email">{{ customer.contacts.email }}</a></td>
-                                <td class="text-nowrap">{{ customer.contacts.phone }}</td>
+                                <td data-label="Роль">Заказчик</td>
+                                <td data-label="Организация">{{ customer.organization }}</td>
+                                <td data-label="Email"><a :href="'mailto:' + customer.contacts.email" v-if="customer.contacts.email">{{ customer.contacts.email }}</a></td>
+                                <td data-label="Телефон" class="text-nowrap">{{ customer.contacts.phone }}</td>
                                 <td v-if="hasGitLab"></td>
                             </tr>
                         </tbody>
@@ -49,10 +49,10 @@
                                         <span class="text-nowrap">{{ expert.fullname }}</span>
                                     </div>
                                 </td>
-                                <td>Эксперт</td>
-                                <td>{{ expert.organization }}</td>
-                                <td><a :href="'mailto:' + expert.contacts.email" v-if="expert.contacts.email">{{ expert.contacts.email }}</a></td>
-                                <td class="text-nowrap">{{ expert.contacts.phone }}</td>
+                                <td data-label="Роль">Эксперт</td>
+                                <td data-label="Организация">{{ expert.organization }}</td>
+                                <td data-label="Email"><a :href="'mailto:' + expert.contacts.email" v-if="expert.contacts.email">{{ expert.contacts.email }}</a></td>
+                                <td data-label="Телефон" class="text-nowrap">{{ expert.contacts.phone }}</td>
                                 <td v-if="hasGitLab"></td>
                             </tr>
                         </tbody>
@@ -64,15 +64,15 @@
                                         <span class="text-nowrap">{{ thematicGroup.curator.fullname }}</span>
                                     </div>
                                 </td>
-                                <td>
+                                <td data-label="Роль">
                                     <template v-if="(1 < thematicGroups.length) && thematicGroup.isMain">Главный куратор</template>
                                     <template v-else>Куратор</template>
                                     <p class="text-body-secondary" v-if="1 < thematicGroups.length">{{ thematicGroup.program.code }} {{ thematicGroup.program.title }}</p>
                                 </td>
                                 <td></td>
-                                <td><a :href="'mailto:' + thematicGroup.curator.contacts.email" v-if="thematicGroup.curator.contacts.email">{{ thematicGroup.curator.contacts.email }}</a></td>
-                                <td class="text-nowrap">{{ thematicGroup.curator.contacts.phone }}</td>
-                                <td v-if="hasGitLab">{{ gitLabAccessLevels[thematicGroup.curator.gitlabAccessLevelId] }}</td>
+                                <td data-label="Email"><a :href="'mailto:' + thematicGroup.curator.contacts.email" v-if="thematicGroup.curator.contacts.email">{{ thematicGroup.curator.contacts.email }}</a></td>
+                                <td data-label="Телефон" class="text-nowrap">{{ thematicGroup.curator.contacts.phone }}</td>
+                                <td data-label="Роль в GitLab" v-if="hasGitLab">{{ gitLabAccessLevels[thematicGroup.curator.gitlabAccessLevelId] }}</td>
                             </tr>
                         </tbody>
                     </table>
@@ -99,7 +99,7 @@
             <div v-for="(thematicGroup, i) in thematicGroups" :key="i">
                 <h3 class="mb-3" v-if="1 < thematicGroups.length">{{ thematicGroup.program.title }}</h3>
 
-                <div class="card mb-3">
+                <div class="card team-table mb-3">
                     <Scrollable :horizontal="true">
                         <table>
                             <colgroup>
@@ -388,6 +388,83 @@ table {
         color: #4e5155;
         background: #fff;
         border: transparent;
+    }
+}
+
+@import url("@/styles/rules.less");
+
+@media @mobile-version {
+    .team-table {
+        :deep(.h-scroll) {
+            overflow: visible;
+        }
+
+        table,
+        tbody,
+        :deep(tr) {
+            display: block;
+        }
+
+        colgroup {
+            display: none;
+        }
+
+        thead {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+
+        :deep(tr) {
+            padding: 12px;
+            border-bottom: 1px solid #e8e8e8;
+        }
+
+        :deep(td) {
+            display: block;
+            padding: 4px 0;
+            border: 0;
+            overflow-wrap: anywhere;
+        }
+
+        :deep(td:empty) {
+            display: none;
+        }
+
+        :deep(td[data-label]) {
+            display: grid;
+            grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        :deep(td[data-label]:empty) {
+            display: none;
+        }
+
+        :deep(td[data-label]::before) {
+            content: attr(data-label);
+            font-weight: 600;
+            color: #4e5155;
+        }
+
+        :deep(.text-nowrap) {
+            white-space: normal !important;
+        }
+
+        :deep(input),
+        :deep(select) {
+            min-width: 0;
+            max-width: 100%;
+        }
+    }
+}
+
+@media (min-width: 1201px) {
+    .team-table :deep(.team-certificate-link) {
+        margin-inline-start: 28px;
     }
 }
 </style>

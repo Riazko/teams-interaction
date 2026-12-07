@@ -6,8 +6,8 @@
                 <span class="text-nowrap">{{ student.fullname }}</span>
             </div>
         </td>
-        <td>{{ student.groupName }}</td>
-        <td>
+        <td data-label="Группа">{{ student.groupName }}</td>
+        <td data-label="Роль в команде">
             <select class="custom-select" :value="student.role" @input="changeRole(student, $event.target.value)" v-if="thematicGroup?.permissions.canChangeRole">
                 <option :value="null">Не выбрано</option>
                 <option v-if="student.role == STUDENT_ROLE_TEAM_LEADER || !teamLeaderRoleAssigned" :value="STUDENT_ROLE_TEAM_LEADER">{{ STUDENT_ROLE_TEAM_LEADER }}</option>
@@ -16,7 +16,7 @@
             </select>
             <span v-else>{{ student.role }}</span>
         </td>
-        <td>
+        <td data-label="Компетентностная роль">
             <div class="competency-role-selector" ref="competencyRoleSelector" v-if="thematicGroup.permissions.canChangeCompetencyBasedRole">
                 <input
                     class="custom-select competency-role-selector__input"
@@ -70,9 +70,9 @@
             </div>
             <span v-else>{{ student.competencyBasedRole }}</span>
         </td>
-        <td><a :href="'mailto:' + student.contacts.email" v-if="student.contacts.email">{{ student.contacts.email }}</a></td>
-        <td class="text-nowrap">{{ student.contacts.phone }}</td>
-        <td v-if="hasGitLab">
+        <td data-label="Email"><a :href="'mailto:' + student.contacts.email" v-if="student.contacts.email">{{ student.contacts.email }}</a></td>
+        <td data-label="Телефон" class="text-nowrap">{{ student.contacts.phone }}</td>
+        <td data-label="Роль в GitLab" v-if="hasGitLab">
             <select class="custom-select" :value="student.gitlabAccessLevelId" @input="changeGitLabAccessLevel(student, $event.target.value)" v-if="thematicGroup.permissions.canChangeCompetencyBasedRole">
                 <option :value="20">Reporter</option>
                 <option :value="30">Developer</option>
@@ -80,8 +80,8 @@
             </select>
             <span v-else>{{ gitLabAccessLevels[student.gitlabAccessLevelId] }}</span>
         </td>
-        <td>
-            <a v-if="certificateId && isCertificateVisible" :href="`${certificateHost}/certificate/${certificateId}`" style="margin-left: 28px;" target="_blank" v-tooltip:bottom="'Скачать'">
+        <td data-label="Сертификат">
+            <a v-if="certificateId && isCertificateVisible" :href="`${certificateHost}/certificate/${certificateId}`" class="team-certificate-link" target="_blank" v-tooltip:bottom="'Скачать'">
                 <img src="../../../assets/img/download_sertificate.svg" alt="" />
             </a>
         </td>

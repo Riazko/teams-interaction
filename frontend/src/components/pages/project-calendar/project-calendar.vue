@@ -14,10 +14,21 @@
                             :show-date="showDate"
                             :startingDayOfWeek="1"
                             :items="eventsWithClasses"
-                            @click-item="showChangeEventModal"
                         >
                             <template #header="{headerProps}">
                                 <CalendarViewHeader :headerProps="headerProps" @input="setShowDate" />
+                            </template>
+                            <template #item="{ value, top }">
+                                <button
+                                    type="button"
+                                    class="cv-item calendar-event"
+                                    :class="value.classes"
+                                    :style="{ top, '--calendar-event-row': value.itemRow }"
+                                    :title="value.title"
+                                    @click.stop="showChangeEventModal(value)"
+                                >
+                                    <span class="calendar-event-title">{{ value.title }}</span>
+                                </button>
                             </template>
                         </CalendarView>
                     </section>
@@ -135,6 +146,8 @@ export default {
 @import url("@/styles/rules.less");
 
 .cv-calendar-wrapper {
+    container-type: inline-size;
+
     .cv-item {
         border-radius: 3px;
 
@@ -142,6 +155,42 @@ export default {
             cursor: pointer;
             border: 1px solid #26b4ff;
             border-radius: 3px;
+        }
+    }
+
+    @media @mobile-version-phone {
+        .calendar-event.cv-item {
+            top: calc(50% + var(--calendar-event-row, 0) * 20px) !important;
+            display: grid;
+            place-items: center;
+            height: 20px;
+            margin: 0;
+            padding: 0;
+            transform: translateY(-50%);
+            border: 0;
+            background: transparent !important;
+            color: #2463a6;
+
+            &:focus-visible {
+                outline: 2px solid currentColor;
+                outline-offset: -2px;
+            }
+
+            &::before {
+                content: "";
+                width: 7px;
+                height: 7px;
+                border-radius: 50%;
+                background: currentColor;
+            }
+
+            .calendar-event-title {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                overflow: hidden;
+                clip-path: inset(50%);
+            }
         }
     }
 
@@ -175,7 +224,9 @@ export default {
         margin-bottom: 20px;
 
         @media @mobile-version {
-            margin-left: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 2rem) minmax(0, 1fr) repeat(2, 2rem);
+            gap: 4px;
             margin-right: 0;
         }
 
@@ -197,6 +248,13 @@ export default {
             color: #4e5155;
             margin-right: 5px;
 
+            @media @mobile-version {
+                margin-right: 0;
+                padding-inline: 2px;
+                min-height: 36px;
+                font-size: 0.875rem;
+            }
+
             &:hover {
                 border-color: rgb(24 28 33 / 10%);
                 background: rgb(24 28 33 / 6%);
@@ -207,9 +265,8 @@ export default {
                 text-transform: capitalize;
 
                 @media @mobile-version {
-                    width: calc(100% - 226px);
-                    overflow: hidden;
-                    text-overflow: ellipsis;
+                    white-space: normal;
+                    line-height: 1.25;
                 }
 
                 &:hover {
@@ -229,6 +286,10 @@ export default {
 
     .cv-week {
         min-height: 8em;
+
+        @media @mobile-version {
+            min-height: clamp(2.5rem, 14.28cqi, 8em);
+        }
     }
 
     .cv-wrapper.future,

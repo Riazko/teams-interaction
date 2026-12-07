@@ -1,6 +1,6 @@
 <template>
     <div>
-        <PageTitle title="Документы" :pinControls="true">
+        <PageTitle class="document-page-title" title="Документы" :pinControls="true">
             <button class="btn btn-primary" @click="createDirectory()" v-if="canCreate">
                 <font-awesome-icon icon="folder-plus" /> Создать папку
             </button>
