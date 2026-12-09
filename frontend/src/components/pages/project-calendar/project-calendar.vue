@@ -6,6 +6,19 @@
             </button>
         </PageTitle>
 
+        <dialog ref="eventPreview" class="calendar-event-preview" aria-label="Запланированное событие" @close="selectedEvent = null">
+            <div v-if="selectedEvent">
+                <p class="text-body-secondary mb-2">Запланированное событие</p>
+                <h3 class="mb-3">{{ selectedEvent.title }}</h3>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-primary" @click="openEventDetails">Подробнее</button>
+                    <form method="dialog">
+                        <button class="btn btn-outline-secondary" autofocus>Закрыть</button>
+                    </form>
+                </div>
+            </div>
+        </dialog>
+
         <div class="row">
             <div class="col-xl-12">
                 <Card>
@@ -25,7 +38,8 @@
                                     :class="value.classes"
                                     :style="{ top, '--calendar-event-row': value.itemRow }"
                                     :title="value.title"
-                                    @click.stop="showChangeEventModal(value)"
+                                    aria-haspopup="dialog"
+                                    @click.stop="showEventPreview(value)"
                                 >
                                     <span class="calendar-event-title">{{ value.title }}</span>
                                 </button>
@@ -60,6 +74,7 @@ export default {
             loadingFailed: false,
             events: [],
             showDate: new Date(),
+            selectedEvent: null,
             canCreate: false,
         };
     },
@@ -107,6 +122,15 @@ export default {
             };
             return classMap[type] || ['event-type-default'];
         },
+        showEventPreview(event) {
+            this.selectedEvent = event;
+            this.$nextTick(() => this.$refs.eventPreview.showModal());
+        },
+        openEventDetails() {
+            const event = this.selectedEvent;
+            this.$refs.eventPreview.close();
+            this.showChangeEventModal(event);
+        },
         showChangeEventModal: function (event) {
             const workspaceRoles = this.workspaceStore.roles;
             const isProtection = event.id === 'protection';
@@ -144,6 +168,21 @@ export default {
 
 <style lang="less">
 @import url("@/styles/rules.less");
+
+.calendar-event-preview {
+    inset: 1rem 0 auto;
+    margin: 0 auto;
+    width: min(28rem, calc(100% - 2rem));
+    padding: 1rem;
+    border: 0;
+    border-radius: 0.5rem;
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 20%);
+    overflow-wrap: anywhere;
+
+    &::backdrop {
+        background: rgb(0 0 0 / 20%);
+    }
+}
 
 .cv-calendar-wrapper {
     container-type: inline-size;

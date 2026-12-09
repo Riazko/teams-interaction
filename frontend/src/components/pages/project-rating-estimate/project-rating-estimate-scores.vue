@@ -14,7 +14,7 @@
                         <td>
                             <div class="d-flex justify-content-start align-items-center gap-2">
                                 <UserAvatar :user="curator.person" />
-                                <span :title="curator.person.fullname">{{ shortName(curator.person.fullname) }}</span>
+                                <span class="score-name" :title="curator.person.fullname"><span>{{ shortName(curator.person.fullname).surname }}</span> <span>{{ shortName(curator.person.fullname).initials }}</span></span>
                             </div>
                         </td>
                         <td>
@@ -34,7 +34,7 @@
                         <td>
                             <div class="d-flex justify-content-start align-items-center gap-2">
                                 <UserAvatar :user="student.person" />
-                                <span :title="student.person.fullname">{{ shortName(student.person.fullname) }}</span>
+                                <span class="score-name" :title="student.person.fullname"><span>{{ shortName(student.person.fullname).surname }}</span> <span>{{ shortName(student.person.fullname).initials }}</span></span>
                             </div>
                         </td>
                         <td>
@@ -99,7 +99,7 @@ export default {
         shortName(fullname) {
             const [surname, ...names] = (fullname ?? '').trim().split(/\s+/);
             const initials = names.map(name => name[0] + '.').join(' ');
-            return [surname, initials].filter(Boolean).join(' ');
+            return { surname, initials };
         },
         getFieldClasses: function (score) {
             return {
@@ -187,7 +187,24 @@ export default {
         min-width: 0;
     }
 
+    .score-name {
+        min-width: 0;
+
+        > span {
+            display: inline-block;
+            vertical-align: top;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+    }
+
     @media @mobile-version-phone {
+        td:first-child > .d-flex {
+            flex-wrap: wrap;
+        }
+
         thead th:first-child {
             width: 41%;
         }
