@@ -1,14 +1,14 @@
 <template>
     <Card class="mb-2 card-document">
         <template #header>
-            <div class="d-flex justify-content-between align-items-center">
+            <div class="document-row d-flex justify-content-between align-items-center">
                 <div class="document-header">
                     <IconLink class="document-icon" v-if="isLink" />
                     <font-awesome-icon :icon="iconClass" class="document-icon" v-else />
 
                     <span class="document-title">{{ document.title }}</span>
                 </div>
-                <div class="d-flex justify-content-between gap-2">
+                <div class="document-actions d-flex justify-content-between gap-2">
                     <a class="btn btn-outline-success btn-xs" :href="document.link" target="_blank" v-if="document.link">Открыть</a>
                     <button class="btn btn-outline-success btn-xs" @click="download()" v-else>Скачать</button>
 
@@ -116,7 +116,26 @@ export default {
     .document-icon {
         margin-right: 16px;
         font-size: 40px;
+
+        @media (max-width: 580px) {
+            font-size: 24px;
+        }
         display: inline-block;
         vertical-align: middle;
+    }
+
+    @media (max-width: 580px) {
+        .document-row {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .document-actions {
+            flex-wrap: wrap;
+        }
+
+        .document-header {
+            overflow-wrap: anywhere;
+        }
     }
 </style>

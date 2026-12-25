@@ -1,6 +1,6 @@
 <template>
     <div>
-        <PageTitle title="Документы" :pinControls="true">
+        <PageTitle class="document-page-title" title="Документы" :pinControls="true">
             <button class="btn btn-danger" @click="unPublishDocuments()" v-if="published && canUnPublish">
                 <font-awesome-icon icon="lock-open" /> Отменить публикацию
             </button>

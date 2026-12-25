@@ -83,6 +83,21 @@ export default {
         }
     }
 
+    @media @mobile-version-phone {
+        .document-page-title .controls-wrapper {
+            align-items: stretch;
+
+            :slotted(.btn) {
+                flex: 1 1 0;
+                min-width: 0;
+                min-height: 36px;
+                padding-inline: 5px;
+                font-size: clamp(0.75rem, 3.5vw, 0.875rem);
+                white-space: nowrap;
+            }
+        }
+    }
+
     .controls-pin {
         transition: transform 0.4s;
     }

@@ -6,7 +6,7 @@
                 <div class="col-xl-3 col-sm-6 first-col">
                     <div class="task-wrapper">
                         <h4 class="fw-bold mb-2">{{ getTaskStateTitle(TASK_STATE_ID_PLANNED) }}</h4>
-                        <Draggable class="draggable-items-wrapper" :forceFallback="true" group="tasks" v-model="tasks.planned" item-key="id" @change="move(TASK_STATE_ID_PLANNED, $event)">
+                        <Draggable class="draggable-items-wrapper" :forceFallback="true" handle=".task-drag-handle" group="tasks" v-model="tasks.planned" item-key="id" @change="move(TASK_STATE_ID_PLANNED, $event)">
                             <template #item="{element}">
                                 <TaskCard :task="element" :workspaceId="workspaceId" />
                             </template>
@@ -18,7 +18,7 @@
                 <div class="col-xl-3 col-sm-6">
                     <div class="task-wrapper">
                         <h4 class="fw-bold mb-2">{{ getTaskStateTitle(TASK_STATE_ID_IN_PROGRESS) }}</h4>
-                        <Draggable class="draggable-items-wrapper" :forceFallback="true" group="tasks" v-model="tasks.inProgress" item-key="id" @change="move(TASK_STATE_ID_IN_PROGRESS, $event)">
+                        <Draggable class="draggable-items-wrapper" :forceFallback="true" handle=".task-drag-handle" group="tasks" v-model="tasks.inProgress" item-key="id" @change="move(TASK_STATE_ID_IN_PROGRESS, $event)">
                             <template #item="{element}">
                                 <TaskCard :task="element" :workspaceId="workspaceId" />
                             </template>
@@ -30,7 +30,7 @@
                 <div class="col-xl-3 col-sm-6">
                     <div class="task-wrapper">
                         <h4 class="fw-bold mb-2">{{ getTaskStateTitle(TASK_STATE_ID_ON_CHECKING) }}</h4>
-                        <Draggable class="draggable-items-wrapper" :forceFallback="true" group="tasks" item-key="id" v-model="tasks.onChecking" @change="move(TASK_STATE_ID_ON_CHECKING, $event)">
+                        <Draggable class="draggable-items-wrapper" :forceFallback="true" handle=".task-drag-handle" group="tasks" item-key="id" v-model="tasks.onChecking" @change="move(TASK_STATE_ID_ON_CHECKING, $event)">
                             <template #item="{element}">
                                 <TaskCard :task="element" :workspaceId="workspaceId" />
                             </template>
@@ -42,7 +42,7 @@
                 <div class="col-xl-3 col-sm-6">
                     <div class="task-wrapper">
                         <h4 class="fw-bold mb-2">{{ getTaskStateTitle(TASK_STATE_ID_COMPLETED) }}</h4>
-                        <Draggable class="draggable-items-wrapper" :forceFallback="true" group="tasks" item-key="id" v-model="tasks.completed" @change="move(TASK_STATE_ID_COMPLETED, $event)">
+                        <Draggable class="draggable-items-wrapper" :forceFallback="true" handle=".task-drag-handle" group="tasks" item-key="id" v-model="tasks.completed" @change="move(TASK_STATE_ID_COMPLETED, $event)">
                             <template #item="{element}">
                                 <TaskCard :task="element" :workspaceId="workspaceId" />
                             </template>
