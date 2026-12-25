@@ -5,6 +5,7 @@ using TeamProject.App.Configuration.ServiceCollectionExtensions;
 using TeamProject.App.Configuration.WebApplicationBuilderExtensions;
 using TeamProject.App.Implementation;
 using TeamProject.App.Modules;
+using TeamProject.App.Services.BackgroundServices;
 using TeamProject.App.Services.EntityUtils;
 using TeamProject.App.Services.Metrics;
 using TeamProject.Catalog;
@@ -94,6 +95,21 @@ try
     //    .AddHostedService<ImportUserActionLogBackgroundService>();
 
     // Запустить приложение
+    if (builder.Configuration.GetValue<bool>("TASK_ASSIGNMENT_EMAIL_ENABLED")
+        || builder.Configuration.GetValue<bool>("PROJECT_EMAIL_NOTIFICATIONS_ENABLED"))
+    {
+        if (!Uri.TryCreate(builder.Configuration["LK_NOTIFICATIONS_URL"], UriKind.Absolute, out var url)
+            || url.Scheme != Uri.UriSchemeHttps
+            || string.IsNullOrWhiteSpace(builder.Configuration["LK_NOTIFICATIONS_USERNAME"])
+            || string.IsNullOrWhiteSpace(builder.Configuration["LK_NOTIFICATIONS_PASSWORD"])
+            || !int.TryParse(builder.Configuration["LK_NOTIFICATIONS_SENDER_ID"], out _))
+        {
+            throw new InvalidOperationException("Task assignment email requires an HTTPS notification API and valid LK_NOTIFICATIONS_* settings.");
+        }
+
+        builder.Services.AddHostedService<TaskAssignmentEmailWorker>();
+    }
+
     builder.RunTeamProjectApplication();
 }
 catch

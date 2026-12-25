@@ -7,7 +7,8 @@ namespace TeamProject.Integrations.Notifications
     {
         public static IServiceCollection UseNotificationService(this IServiceCollection services, Action<NotificationServiceConfiguration> options)
         {
-            services.AddHttpClient();
+            services.AddHttpClient(nameof(NotificationService))
+                .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 
             services.Configure(options);
             services.AddSingleton<INotificationService, NotificationService>();
